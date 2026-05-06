@@ -1,0 +1,98 @@
+@import "./tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-background font-sans text-foreground antialiased;
+  }
+
+  a {
+    @apply text-inherit;
+  }
+
+  ::selection {
+    @apply bg-travel-coral text-accent-foreground;
+  }
+}
+
+@layer components {
+  .destination-visual {
+    @apply relative overflow-hidden rounded-md border border-border bg-travel-mist shadow-soft;
+    min-height: 13rem;
+  }
+
+  .destination-visual::before {
+    content: "";
+    @apply absolute inset-0;
+    background:
+      linear-gradient(135deg, hsl(var(--travel-sky) / 0.9), hsl(var(--travel-sand) / 0.55)),
+      radial-gradient(circle at 72% 28%, hsl(var(--travel-coral) / 0.55), transparent 28%),
+      linear-gradient(180deg, transparent 52%, hsl(var(--travel-canopy) / 0.7) 53%, hsl(var(--travel-sea) / 0.86));
+  }
+
+  .destination-visual::after {
+    content: "";
+    @apply absolute inset-x-0 bottom-0;
+    height: 42%;
+    background:
+      linear-gradient(160deg, transparent 0 42%, hsl(var(--surface) / 0.62) 43% 48%, transparent 49%),
+      linear-gradient(20deg, transparent 0 35%, hsl(var(--surface) / 0.72) 36% 42%, transparent 43%);
+  }
+
+  .destination-visual[data-scene="lisbon"]::before {
+    background:
+      linear-gradient(140deg, hsl(var(--travel-sky)), hsl(var(--travel-sand))),
+      radial-gradient(circle at 18% 28%, hsl(var(--surface) / 0.82), transparent 22%),
+      linear-gradient(180deg, transparent 50%, hsl(var(--travel-coral) / 0.5) 51%, hsl(var(--travel-sea) / 0.82));
+  }
+
+  .destination-visual[data-scene="costa-rica"]::before {
+    background:
+      linear-gradient(145deg, hsl(var(--travel-sky) / 0.95), hsl(var(--travel-canopy) / 0.6)),
+      radial-gradient(circle at 70% 22%, hsl(var(--warning) / 0.66), transparent 24%),
+      linear-gradient(180deg, transparent 48%, hsl(var(--travel-canopy) / 0.88) 49%, hsl(var(--travel-sea)));
+  }
+
+  .destination-visual[data-scene="kyoto"]::before {
+    background:
+      linear-gradient(145deg, hsl(var(--travel-mist)), hsl(var(--travel-sand))),
+      radial-gradient(circle at 30% 24%, hsl(var(--accent) / 0.42), transparent 25%),
+      linear-gradient(180deg, transparent 54%, hsl(var(--secondary) / 0.58) 55%, hsl(var(--travel-canopy) / 0.82));
+  }
+
+  .destination-visual[data-scene="marrakech"]::before {
+    background:
+      linear-gradient(140deg, hsl(var(--travel-sand)), hsl(var(--accent) / 0.45)),
+      radial-gradient(circle at 76% 24%, hsl(var(--warning) / 0.74), transparent 23%),
+      linear-gradient(180deg, transparent 52%, hsl(var(--accent) / 0.55) 53%, hsl(var(--secondary) / 0.72));
+  }
+
+  .destination-visual[data-scene="vancouver-island"]::before {
+    background:
+      linear-gradient(145deg, hsl(var(--travel-sky) / 0.82), hsl(var(--surface-strong))),
+      radial-gradient(circle at 68% 24%, hsl(var(--surface) / 0.88), transparent 22%),
+      linear-gradient(180deg, transparent 48%, hsl(var(--secondary) / 0.65) 49%, hsl(var(--travel-sea)));
+  }
+
+  .destination-visual[data-scene="sicily"]::before {
+    background:
+      linear-gradient(140deg, hsl(var(--travel-sky) / 0.92), hsl(var(--travel-sand))),
+      radial-gradient(circle at 24% 30%, hsl(var(--warning) / 0.62), transparent 24%),
+      linear-gradient(180deg, transparent 50%, hsl(var(--accent) / 0.48) 51%, hsl(var(--travel-sea) / 0.82));
+  }
+
+  .scene-label {
+    @apply absolute left-4 top-4 z-10 rounded-sm bg-surface px-3 py-2 text-sm font-semibold text-foreground shadow-card;
+  }
+}
